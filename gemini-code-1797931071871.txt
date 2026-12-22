@@ -1,0 +1,4 @@
+vb-interior-cupboards/
+├── index.html          # Main website file (copy from the previous message)
+├── images/             # Optional folder to put your real cupboard photos
+└── README.md           # Project description for your GitHub page

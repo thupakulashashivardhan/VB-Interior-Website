@@ -1,0 +1,924 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VB Interior Cupboards Work Designs</title>
+  <style>
+    :root {
+      --bg: #faf7f2;
+      --surface: #ffffff;
+      --espresso: #2c1e16;
+      --walnut: #4a3326;
+      --gold: #b8863b;
+      --gold-light: #d9b26f;
+      --text: #2a211c;
+      --muted: #6e5f56;
+      --border: #e6ddd2;
+      --danger: #b42318;
+      --whatsapp: #1fa855;
+      --radius: 14px;
+      --shadow: 0 10px 28px rgba(44, 30, 22, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+
+    /* Header */
+    header {
+      background: var(--espresso);
+      color: #fff;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      border-bottom: 2px solid var(--gold);
+    }
+
+    .nav-wrap {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand h1 {
+      font-size: 1.2rem;
+      letter-spacing: 0.4px;
+      color: var(--gold-light);
+    }
+
+    .brand span {
+      font-size: 0.78rem;
+      color: #d8cdc4;
+    }
+
+    .mode-switch {
+      display: flex;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.08);
+      padding: 4px;
+      border-radius: 999px;
+    }
+
+    .mode-btn {
+      border: none;
+      background: transparent;
+      color: #f3ece4;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .mode-btn.active {
+      background: var(--gold);
+      color: #1f140d;
+    }
+
+    /* Main container */
+    main {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 24px 20px 60px;
+    }
+
+    .view { display: none; }
+    .view.active { display: block; }
+
+    /* Hero / Top bar */
+    .toolbar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .toolbar h2 {
+      font-size: 1.35rem;
+      color: var(--espresso);
+    }
+
+    .toolbar p {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      transition: 0.2s;
+    }
+
+    .btn:hover { background: #f3ede5; }
+
+    .btn-primary {
+      background: var(--espresso);
+      color: #fff;
+      border-color: var(--espresso);
+    }
+    .btn-primary:hover { background: var(--walnut); }
+
+    .btn-gold {
+      background: var(--gold);
+      color: #1f140d;
+      border-color: var(--gold);
+    }
+    .btn-gold:hover { background: var(--gold-light); }
+
+    .btn-wa {
+      background: var(--whatsapp);
+      color: #fff;
+      border-color: var(--whatsapp);
+    }
+    .btn-wa:hover { opacity: 0.92; }
+
+    .btn-danger {
+      background: #fff;
+      color: var(--danger);
+      border-color: #f0c2bd;
+    }
+    .btn-danger:hover { background: #fef3f2; }
+
+    /* Filters */
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .chip {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .chip.active {
+      background: var(--espresso);
+      color: var(--gold-light);
+      border-color: var(--espresso);
+    }
+
+    /* Gallery Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card-img-wrap {
+      background: #efe8de;
+      height: 250px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      overflow: hidden;
+    }
+
+    .card-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .card-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--walnut);
+      background: #f2e8da;
+      padding: 3px 10px;
+      border-radius: 999px;
+      width: fit-content;
+    }
+
+    .card-title {
+      font-size: 1.08rem;
+      color: var(--espresso);
+      font-weight: 700;
+    }
+
+    .price {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--gold);
+    }
+
+    .price-note {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .card-actions {
+      margin-top: auto;
+      padding-top: 10px;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .card-actions .btn {
+      flex: 1;
+      justify-content: center;
+      font-size: 0.82rem;
+      padding: 8px 10px;
+    }
+
+    /* Empty State */
+    .empty {
+      background: var(--surface);
+      border: 2px dashed var(--border);
+      border-radius: var(--radius);
+      padding: 50px 20px;
+      text-align: center;
+      color: var(--muted);
+    }
+
+    .empty h3 {
+      color: var(--espresso);
+      margin-bottom: 8px;
+    }
+
+    /* Dealer Form */
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+    }
+
+    .panel h3 {
+      color: var(--espresso);
+      margin-bottom: 14px;
+      font-size: 1.15rem;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--espresso);
+      margin-bottom: 6px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      font-size: 0.94rem;
+      font-family: inherit;
+      background: #fff;
+      color: var(--text);
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--gold);
+    }
+
+    .dropzone {
+      border: 2px dashed var(--gold);
+      background: #fcf9f4;
+      border-radius: 12px;
+      padding: 24px;
+      text-align: center;
+      cursor: pointer;
+      margin-bottom: 14px;
+    }
+
+    .dropzone img {
+      max-height: 220px;
+      max-width: 100%;
+      object-fit: contain;
+      border-radius: 8px;
+      margin-top: 10px;
+    }
+
+    /* Table */
+    .table-wrap { overflow-x: auto; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    th, td {
+      padding: 12px 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: middle;
+    }
+
+    th {
+      color: var(--espresso);
+      background: #f7f1e8;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    .thumb {
+      width: 64px;
+      height: 64px;
+      object-fit: contain;
+      background: #efe8de;
+      border-radius: 8px;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(24, 15, 10, 0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      background: var(--surface);
+      border-radius: var(--radius);
+      max-width: 820px;
+      width: 100%;
+      max-height: 92vh;
+      overflow-y: auto;
+      padding: 22px;
+      position: relative;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      border: none;
+      background: #f2e8da;
+      color: var(--espresso);
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+
+    .modal-img {
+      width: 100%;
+      max-height: 460px;
+      object-fit: contain;
+      background: #efe8de;
+      border-radius: 10px;
+      margin-bottom: 16px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--espresso);
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      display: none;
+      z-index: 200;
+      box-shadow: var(--shadow);
+    }
+    .toast.show { display: block; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-wrap">
+      <div class="brand">
+        <h1>VB Interior Cupboards Work Designs</h1>
+        <span>Custom Cupboards · Full Catalog & Exact Pricing</span>
+      </div>
+      <div class="mode-switch">
+        <button class="mode-btn active" id="tabCustomer" onclick="switchView('customer')">Customer Showroom</button>
+        <button class="mode-btn" id="tabDealer" onclick="switchView('dealer')">Dealer Dashboard</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- CUSTOMER VIEW -->
+    <section id="viewCustomer" class="view active">
+      <div class="toolbar">
+        <div>
+          <h2>Customer Showroom · Full Catalog</h2>
+          <p>Tap any design to view the full uncropped photo, details, and exact price.</p>
+        </div>
+        <div class="btn-row">
+          <button class="btn" onclick="copyCatalogLink()">Copy Full Catalog Link</button>
+          <button class="btn btn-wa" onclick="shareFullCatalogWA()">Share All on WhatsApp</button>
+        </div>
+      </div>
+
+      <div class="filters" id="categoryFilters"></div>
+      <div id="galleryContainer"></div>
+    </section>
+
+    <!-- DEALER VIEW -->
+    <section id="viewDealer" class="view">
+      <div class="toolbar">
+        <div>
+          <h2>Dealer Dashboard</h2>
+          <p>Upload your cupboard photos and set each design's exact price (₹).</p>
+        </div>
+        <div class="btn-row">
+          <button class="btn btn-wa" onclick="shareFullCatalogWA()">Share Full Catalog on WhatsApp</button>
+          <button class="btn btn-danger" onclick="clearAllData()">Clear All Data</button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3>Add New Cupboard Design</h3>
+        <form id="addDesignForm">
+          <div class="dropzone" onclick="document.getElementById('photoInput').click()">
+            <input type="file" id="photoInput" accept="image/png,image/jpeg,image/webp" hidden />
+            <div id="dropzoneText">
+              <strong>Click to upload a cupboard photo</strong><br />
+              <span style="color: var(--muted); font-size: 0.85rem;">PNG, JPG, or WEBP (automatically compressed for fast saving)</span>
+            </div>
+            <img id="photoPreview" alt="Preview" style="display: none;" />
+          </div>
+
+          <div class="form-grid">
+            <div>
+              <label for="designTitle">Design Name *</label>
+              <input id="designTitle" required placeholder="e.g., 3-Door Sliding Wardrobe" />
+            </div>
+            <div>
+              <label for="designCategory">Category *</label>
+              <select id="designCategory">
+                <option>Sliding Wardrobes</option>
+                <option>Hinged Cupboards</option>
+                <option>Modular Kitchen Cabinets</option>
+                <option>Loft & TV Units</option>
+                <option>Steel / Metal Almirahs</option>
+              </select>
+            </div>
+            <div>
+              <label for="designPrice">Exact Price (₹) *</label>
+              <input id="designPrice" type="number" min="0" required placeholder="e.g., 45000" />
+            </div>
+            <div>
+              <label for="designPriceNote">Price Note (optional)</label>
+              <input id="designPriceNote" placeholder="e.g., Full unit · Including fitting" />
+            </div>
+          </div>
+
+          <div style="margin-bottom: 14px;">
+            <label for="designDesc">Description / Material Details (optional)</label>
+            <textarea id="designDesc" rows="2" placeholder="Dimensions, finish, plywood grade, etc."></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-gold">Save & Publish Design</button>
+        </form>
+      </div>
+
+      <div class="panel">
+        <h3>Your Published Designs (<span id="designCount">0</span>)</h3>
+        <div class="table-wrap" id="dealerTableWrap"></div>
+      </div>
+
+      <div class="panel">
+        <h3>Customer Callback Inquiries (<span id="inquiryCount">0</span>)</h3>
+        <div class="table-wrap" id="inquiryTableWrap"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- DETAIL MODAL -->
+  <div class="modal-backdrop" id="detailModal">
+    <div class="modal">
+      <button class="modal-close" onclick="closeModal()">&times;</button>
+      <img id="modalImg" class="modal-img" alt="Cupboard Design" />
+      <span id="modalTag" class="tag"></span>
+      <h2 id="modalTitle" style="margin: 8px 0 4px; color: var(--espresso);"></h2>
+      <div id="modalPrice" class="price"></div>
+      <div id="modalPriceNote" class="price-note" style="margin-bottom: 10px;"></div>
+      <p id="modalDesc" style="margin-bottom: 16px; color: var(--text);"></p>
+
+      <div class="btn-row" style="margin-bottom: 20px;">
+        <button class="btn" id="modalCopyBtn">Copy Share Link</button>
+        <button class="btn btn-wa" id="modalWaBtn">Share on WhatsApp</button>
+      </div>
+
+      <hr style="border: none; border-top: 1px solid var(--border); margin: 16px 0;" />
+      <h4 style="color: var(--espresso); margin-bottom: 10px;">Request a Callback for This Design</h4>
+      <form id="callbackForm">
+        <div class="form-grid">
+          <input id="cbName" required placeholder="Your Name" />
+          <input id="cbPhone" required placeholder="Phone / WhatsApp Number" />
+        </div>
+        <button type="submit" class="btn btn-primary">Send Callback Request</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const STORAGE_DESIGNS = "vb_cupboards_designs_v1";
+    const STORAGE_INQUIRIES = "vb_cupboards_inquiries_v1";
+    const CATEGORIES = [
+      "All",
+      "Sliding Wardrobes",
+      "Hinged Cupboards",
+      "Modular Kitchen Cabinets",
+      "Loft & TV Units",
+      "Steel / Metal Almirahs"
+    ];
+
+    let designs = JSON.parse(localStorage.getItem(STORAGE_DESIGNS) || "[]");
+    let inquiries = JSON.parse(localStorage.getItem(STORAGE_INQUIRIES) || "[]");
+    let activeCategory = "All";
+    let uploadedDataUrl = "";
+    let currentModalId = null;
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      setTimeout(() => el.classList.remove("show"), 2600);
+    }
+
+    function saveData() {
+      localStorage.setItem(STORAGE_DESIGNS, JSON.stringify(designs));
+      localStorage.setItem(STORAGE_INQUIRIES, JSON.stringify(inquiries));
+    }
+
+    function formatINR(num) {
+      return "₹" + Number(num || 0).toLocaleString("en-IN");
+    }
+
+    function switchView(view) {
+      document.getElementById("viewCustomer").classList.toggle("active", view === "customer");
+      document.getElementById("viewDealer").classList.toggle("active", view === "dealer");
+      document.getElementById("tabCustomer").classList.toggle("active", view === "customer");
+      document.getElementById("tabDealer").classList.toggle("active", view === "dealer");
+      renderAll();
+    }
+
+    // Compress uploaded image safely for localStorage
+    document.getElementById("photoInput").addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const img = new Image();
+        img.onload = () => {
+          const maxDim = 900;
+          let { width, height } = img;
+          if (width > maxDim || height > maxDim) {
+            if (width > height) {
+              height = Math.round((height * maxDim) / width);
+              width = maxDim;
+            } else {
+              width = Math.round((width * maxDim) / height);
+              height = maxDim;
+            }
+          }
+          const canvas = document.createElement("canvas");
+          canvas.width = width;
+          canvas.height = height;
+          canvas.getContext("2d").drawImage(img, 0, 0, width, height);
+          uploadedDataUrl = canvas.toDataURL("image/jpeg", 0.72);
+          const preview = document.getElementById("photoPreview");
+          preview.src = uploadedDataUrl;
+          preview.style.display = "block";
+          document.getElementById("dropzoneText").style.display = "none";
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    });
+
+    // Add design
+    document.getElementById("addDesignForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (!uploadedDataUrl) {
+        showToast("Please upload a cupboard photo first.");
+        return;
+      }
+      const item = {
+        id: "d_" + Date.now(),
+        title: document.getElementById("designTitle").value.trim(),
+        category: document.getElementById("designCategory").value,
+        price: Number(document.getElementById("designPrice").value),
+        priceNote: document.getElementById("designPriceNote").value.trim(),
+        desc: document.getElementById("designDesc").value.trim(),
+        image: uploadedDataUrl,
+        createdAt: new Date().toLocaleDateString("en-IN")
+      };
+      designs.unshift(item);
+      saveData();
+      e.target.reset();
+      uploadedDataUrl = "";
+      document.getElementById("photoPreview").style.display = "none";
+      document.getElementById("dropzoneText").style.display = "block";
+      showToast("Design published!");
+      renderAll();
+    });
+
+    function updatePrice(id, val) {
+      const target = designs.find((d) => d.id === id);
+      if (!target) return;
+      target.price = Number(val) || 0;
+      saveData();
+      showToast("Price updated.");
+      renderGallery();
+    }
+
+    function deleteDesign(id) {
+      if (!confirm("Delete this design?")) return;
+      designs = designs.filter((d) => d.id !== id);
+      saveData();
+      renderAll();
+      showToast("Design deleted.");
+    }
+
+    function clearAllData() {
+      if (!confirm("Clear ALL saved designs and callback inquiries?")) return;
+      designs = [];
+      inquiries = [];
+      saveData();
+      renderAll();
+      showToast("All data cleared.");
+    }
+
+    function getBaseUrl() {
+      return window.location.href.split("#")[0];
+    }
+
+    function copyCatalogLink() {
+      navigator.clipboard.writeText(getBaseUrl()).then(() => {
+        showToast("Full catalog link copied!");
+      });
+    }
+
+    function copyDesignLink(id) {
+      navigator.clipboard.writeText(`${getBaseUrl()}#design=${id}`).then(() => {
+        showToast("Design share link copied!");
+      });
+    }
+
+    function shareFullCatalogWA() {
+      if (!designs.length) {
+        showToast("Add at least one design first.");
+        return;
+      }
+      let msg = `*VB Interior Cupboards Work Designs*\nFull Catalog (${designs.length} designs):\n\n`;
+      designs.forEach((d, idx) => {
+        msg += `${idx + 1}. *${d.title}* (${d.category}) — *${formatINR(d.price)}*`;
+        if (d.priceNote) msg += ` (${d.priceNote})`;
+        msg += `\n`;
+      });
+      msg += `\nView catalog: ${getBaseUrl()}`;
+      window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, "_blank");
+    }
+
+    function shareSingleWA(id) {
+      const d = designs.find((x) => x.id === id);
+      if (!d) return;
+      const msg = `*VB Interior Cupboards Work Designs*\n*${d.title}* (${d.category})\nPrice: *${formatINR(d.price)}*${d.priceNote ? " · " + d.priceNote : ""}\n${d.desc ? d.desc + "\n" : ""}\nView: ${getBaseUrl()}#design=${d.id}`;
+      window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, "_blank");
+    }
+
+    function openModal(id) {
+      const d = designs.find((x) => x.id === id);
+      if (!d) return;
+      currentModalId = id;
+      document.getElementById("modalImg").src = d.image;
+      document.getElementById("modalTag").textContent = d.category;
+      document.getElementById("modalTitle").textContent = d.title;
+      document.getElementById("modalPrice").textContent = formatINR(d.price);
+      document.getElementById("modalPriceNote").textContent = d.priceNote || "";
+      document.getElementById("modalDesc").textContent = d.desc || "No additional details provided.";
+      document.getElementById("modalCopyBtn").onclick = () => copyDesignLink(id);
+      document.getElementById("modalWaBtn").onclick = () => shareSingleWA(id);
+      document.getElementById("detailModal").classList.add("open");
+    }
+
+    function closeModal() {
+      document.getElementById("detailModal").classList.remove("open");
+    }
+
+    document.getElementById("callbackForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const d = designs.find((x) => x.id === currentModalId);
+      inquiries.unshift({
+        id: "i_" + Date.now(),
+        designTitle: d ? d.title : "General",
+        name: document.getElementById("cbName").value.trim(),
+        phone: document.getElementById("cbPhone").value.trim(),
+        date: new Date().toLocaleString("en-IN")
+      });
+      saveData();
+      e.target.reset();
+      closeModal();
+      showToast("Callback request sent!");
+      renderInquiries();
+    });
+
+    function renderFilters() {
+      document.getElementById("categoryFilters").innerHTML = CATEGORIES.map(
+        (cat) => `<button class="chip ${activeCategory === cat ? "active" : ""}" onclick="activeCategory='${cat}';renderGallery();renderFilters();">${cat}</button>`
+      ).join("");
+    }
+
+    function renderGallery() {
+      const wrap = document.getElementById("galleryContainer");
+      const list = activeCategory === "All" ? designs : designs.filter((d) => d.category === activeCategory);
+      if (!list.length) {
+        wrap.innerHTML = `
+          <div class="empty">
+            <h3>No cupboard designs added yet</h3>
+            <p style="margin-bottom: 16px;">Open the Dealer Dashboard to upload your first full cupboard photo and exact price.</p>
+            <button class="btn btn-gold" onclick="switchView('dealer')">Go to Dealer Dashboard</button>
+          </div>`;
+        return;
+      }
+      wrap.innerHTML = `<div class="grid">${list.map((d) => `
+        <div class="card">
+          <div class="card-img-wrap" onclick="openModal('${d.id}')">
+            <img src="${d.image}" alt="${d.title}" />
+          </div>
+          <div class="card-body">
+            <span class="tag">${d.category}</span>
+            <div class="card-title">${d.title}</div>
+            <div class="price">${formatINR(d.price)}</div>
+            ${d.priceNote ? `<div class="price-note">${d.priceNote}</div>` : ""}
+            <div class="card-actions">
+              <button class="btn" onclick="openModal('${d.id}')">View</button>
+              <button class="btn btn-wa" onclick="shareSingleWA('${d.id}')">WhatsApp</button>
+            </div>
+          </div>
+        </div>`).join("")}</div>`;
+    }
+
+    function renderDealerTable() {
+      document.getElementById("designCount").textContent = designs.length;
+      const wrap = document.getElementById("dealerTableWrap");
+      if (!designs.length) {
+        wrap.innerHTML = `<p style="color:var(--muted);">No designs uploaded yet.</p>`;
+        return;
+      }
+      wrap.innerHTML = `
+        <table>
+          <thead>
+            <tr>
+              <th>Photo</th>
+              <th>Design</th>
+              <th>Price (₹)</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${designs.map((d) => `
+              <tr>
+                <td><img src="${d.image}" class="thumb" alt="${d.title}" /></td>
+                <td>
+                  <strong>${d.title}</strong><br />
+                  <span style="font-size:0.8rem;color:var(--muted);">${d.category}</span>
+                </td>
+                <td>
+                  <input type="number" value="${d.price}" style="width:120px;" onchange="updatePrice('${d.id}', this.value)" />
+                </td>
+                <td>
+                  <div class="btn-row">
+                    <button class="btn" onclick="copyDesignLink('${d.id}')">Link</button>
+                    <button class="btn btn-wa" onclick="shareSingleWA('${d.id}')">WA</button>
+                    <button class="btn btn-danger" onclick="deleteDesign('${d.id}')">Delete</button>
+                  </div>
+                </td>
+              </tr>`).join("")}
+          </tbody>
+        </table>`;
+    }
+
+    function renderInquiries() {
+      document.getElementById("inquiryCount").textContent = inquiries.length;
+      const wrap = document.getElementById("inquiryTableWrap");
+      if (!inquiries.length) {
+        wrap.innerHTML = `<p style="color:var(--muted);">No customer inquiries yet.</p>`;
+        return;
+      }
+      wrap.innerHTML = `
+        <table>
+          <thead>
+            <tr><th>Customer</th><th>Phone</th><th>Design</th><th>Date</th></tr>
+          </thead>
+          <tbody>
+            ${inquiries.map((i) => `
+              <tr>
+                <td>${i.name}</td>
+                <td>${i.phone}</td>
+                <td>${i.designTitle}</td>
+                <td>${i.date}</td>
+              </tr>`).join("")}
+          </tbody>
+        </table>`;
+    }
+
+    function renderAll() {
+      renderFilters();
+      renderGallery();
+      renderDealerTable();
+      renderInquiries();
+    }
+
+    // Auto-open shared design link if present
+    window.addEventListener("load", () => {
+      renderAll();
+      const hash = window.location.hash;
+      if (hash.startsWith("#design=")) {
+        const id = hash.replace("#design=", "");
+        openModal(id);
+      }
+    });
+  </script>
+</body>
+</html>
